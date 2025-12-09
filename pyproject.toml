@@ -1,0 +1,56 @@
+[tool.poetry]
+packages = [
+    { include = "transcendent" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+coverage = "^7.8.0"
+mypy = "^1.15.0"
+ruff = "^0.11.6"
+pytest = "^8.3.5"
+contourpy = "1.3.2"
+cycler = "0.12.1"
+fonttools = "4.58.0"
+joblib = "1.5.0"
+kiwisolver = "1.4.8"
+matplotlib = "3.10.3"
+numpy = "2.2.5"
+packaging = "25.0"
+pandas = "2.2.3"
+pillow = "11.2.1"
+pyparsing = "3.2.3"
+python-dateutil = "2.9.0.post0"
+pytz = "2025.2"
+scikit-learn = "1.6.1"
+scipy = "1.15.3"
+seaborn = "0.13.2"
+six = "1.17.0"
+termcolor = "3.1.0"
+tesseract = "0.1.3"
+threadpoolctl = "3.6.0"
+tqdm = "4.67.1"
+tzdata = "2025.2"
+ujson = "5.10.0"
+xgboost = "^3.0.1"
+lightgbm = "^4.6.0"
+
+[tool.poe.tasks]
+test = "pytest"
+coverage = "coverage run -m pytest"
+coverage-report = "coverage report -m"
+coverage-html = "coverage html"
+ruff-check = "ruff check"
+ruff-fix = "ruff check --fix"
+format = "ruff format"
+format-check = "ruff format --check"
+mypy = "mypy transcendent tests"
+compile = "python -m compileall transcendent tests"
+static-checks = [
+    "ruff-check",
+    "mypy",
+]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
